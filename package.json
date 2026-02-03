@@ -1,0 +1,29 @@
+{
+  "name": "academic-delivery-live",
+  "version": "1.0.0",
+  "description": "Real-time delivery platform for academic supplies - Students, Suppliers, Drivers",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "deploy": "npm run build && vercel --prod"
+  },
+  "dependencies": {
+    "react": "^18.2.0",
+    "react-dom": "^18.2.0",
+    "react-router-dom": "^6.21.1",
+    "firebase": "^10.7.1",
+    "zustand": "^4.4.7",
+    "react-hot-toast": "^2.4.1",
+    "react-icons": "^5.0.1",
+    "date-fns": "^3.0.6"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^4.2.1",
+    "vite": "^5.0.11",
+    "autoprefixer": "^10.4.17",
+    "postcss": "^8.4.33",
+    "tailwindcss": "^3.4.1"
+  }
+}

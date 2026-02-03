@@ -1,0 +1,1138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AcademicRush - Emergency Academic Supplies Delivery</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @keyframes pulse-slow {
+            0%, 100% { opacity: 0.3; }
+            50% { opacity: 0.6; }
+        }
+        .animate-pulse-slow {
+            animation: pulse-slow 4s ease-in-out infinite;
+        }
+        .bg-mesh {
+            background: 
+                radial-gradient(at 20% 30%, rgba(59, 130, 246, 0.15) 0px, transparent 50%),
+                radial-gradient(at 80% 70%, rgba(6, 182, 212, 0.15) 0px, transparent 50%);
+        }
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        }
+    </style>
+</head>
+<body class="bg-gradient-to-br from-slate-900 via-blue-900 to-slate-900 text-white">
+    
+    <!-- Navigation -->
+    <nav class="border-b border-white/10 backdrop-blur-xl bg-white/5 sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <div class="flex items-center gap-3">
+                    <div class="w-12 h-12 bg-gradient-to-br from-blue-500 to-cyan-400 rounded-xl flex items-center justify-center font-black text-2xl shadow-lg shadow-blue-500/50">
+                        AR
+                    </div>
+                    <div>
+                        <h1 class="text-2xl font-black tracking-tight">
+                            Academic<span class="text-cyan-400">Rush</span>
+                        </h1>
+                        <p class="text-xs text-gray-400 font-medium">Emergency Academic Supplies</p>
+                    </div>
+                </div>
+                
+                <div class="flex items-center gap-4">
+                    <button onclick="showSection('supplier')" class="text-sm font-semibold hover:text-cyan-400 transition-colors">
+                        <i class="fas fa-store mr-1"></i> Supplier Portal
+                    </button>
+                    <button onclick="showSection('login')" class="text-sm font-semibold hover:text-cyan-400 transition-colors">
+                        Login
+                    </button>
+                    <button onclick="showSection('catalog')" class="px-6 py-2.5 bg-gradient-to-r from-blue-500 to-cyan-400 rounded-full text-sm font-bold hover:shadow-lg hover:shadow-blue-500/50 transition-all transform hover:scale-105">
+                        Start Shopping
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Container -->
+    <div id="app-container">
+        
+        <!-- Hero Section -->
+        <section id="home-section" class="pt-20 pb-32 px-4 relative overflow-hidden">
+            <!-- Animated background -->
+            <div class="absolute inset-0 overflow-hidden pointer-events-none bg-mesh">
+                <div class="absolute top-1/4 left-1/4 w-96 h-96 bg-blue-500/20 rounded-full blur-3xl animate-pulse-slow"></div>
+                <div class="absolute bottom-1/4 right-1/4 w-96 h-96 bg-cyan-500/20 rounded-full blur-3xl animate-pulse-slow" style="animation-delay: 2s;"></div>
+            </div>
+
+            <div class="max-w-7xl mx-auto relative">
+                <div class="text-center mb-16">
+                    <div class="inline-block mb-6 px-6 py-2 bg-gradient-to-r from-blue-500/20 to-cyan-500/20 border border-blue-500/30 rounded-full text-sm font-bold text-cyan-400">
+                        🎓 Built for Students, By Students
+                    </div>
+                    
+                    <h2 class="text-6xl md:text-7xl font-black mb-6 leading-tight">
+                        Your Lab Emergency
+                        <br />
+                        <span class="bg-gradient-to-r from-blue-400 via-cyan-400 to-blue-500 bg-clip-text text-transparent">
+                            Solved in Minutes
+                        </span>
+                    </h2>
+                    
+                    <p class="text-xl text-gray-300 max-w-2xl mx-auto mb-12 leading-relaxed">
+                        Need a transistor in 30 minutes? Lab reagent before class? 
+                        We deliver academic supplies with the urgency they deserve.
+                    </p>
+
+                    <!-- Urgency Selector -->
+                    <div class="max-w-3xl mx-auto mb-12">
+                        <p class="text-sm font-bold text-gray-400 mb-4 uppercase tracking-wider">
+                            Choose Your Urgency Level
+                        </p>
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                            <button onclick="selectUrgency('30min')" id="urgency-30min" class="urgency-btn p-6 rounded-2xl border-2 border-white/10 bg-white/5 hover:border-white/20 transition-all duration-300">
+                                <div class="flex flex-col items-center gap-3">
+                                    <div class="p-4 rounded-xl bg-gradient-to-br from-red-500 to-orange-500">
+                                        <i class="fas fa-bolt text-2xl text-white"></i>
+                                    </div>
+                                    <div>
+                                        <h3 class="text-xl font-black mb-1">30 Minutes</h3>
+                                        <p class="text-sm text-gray-400 mb-2">Emergency delivery</p>
+                                        <p class="text-lg font-bold text-cyan-400">$12</p>
+                                    </div>
+                                </div>
+                            </button>
+
+                            <button onclick="selectUrgency('1hour')" id="urgency-1hour" class="urgency-btn p-6 rounded-2xl border-2 border-cyan-400 bg-gradient-to-br from-yellow-500/20 to-amber-500/20 shadow-xl shadow-cyan-500/20 scale-105">
+                                <div class="flex flex-col items-center gap-3">
+                                    <div class="p-4 rounded-xl bg-gradient-to-br from-yellow-500 to-amber-500">
+                                        <i class="fas fa-clock text-2xl text-white"></i>
+                                    </div>
+                                    <div>
+                                        <h3 class="text-xl font-black mb-1">1 Hour</h3>
+                                        <p class="text-sm text-gray-400 mb-2">Fast delivery</p>
+                                        <p class="text-lg font-bold text-cyan-400">$8</p>
+                                    </div>
+                                </div>
+                                <div class="absolute -top-2 -right-2 w-6 h-6 bg-cyan-400 rounded-full flex items-center justify-center">
+                                    <i class="fas fa-check text-xs text-slate-900"></i>
+                                </div>
+                            </button>
+
+                            <button onclick="selectUrgency('2hour')" id="urgency-2hour" class="urgency-btn p-6 rounded-2xl border-2 border-white/10 bg-white/5 hover:border-white/20 transition-all duration-300">
+                                <div class="flex flex-col items-center gap-3">
+                                    <div class="p-4 rounded-xl bg-gradient-to-br from-green-500 to-emerald-500">
+                                        <i class="fas fa-box text-2xl text-white"></i>
+                                    </div>
+                                    <div>
+                                        <h3 class="text-xl font-black mb-1">2 Hours</h3>
+                                        <p class="text-sm text-gray-400 mb-2">Standard delivery</p>
+                                        <p class="text-lg font-bold text-cyan-400">$5</p>
+                                    </div>
+                                </div>
+                            </button>
+                        </div>
+                    </div>
+
+                    <button onclick="showSection('catalog')" class="px-10 py-5 bg-gradient-to-r from-blue-500 to-cyan-400 rounded-full text-lg font-black shadow-xl shadow-blue-500/50 hover:scale-105 transition-transform">
+                        Browse Catalog <i class="fas fa-arrow-right ml-2"></i>
+                    </button>
+                </div>
+
+                <!-- Major Selection -->
+                <div class="mt-20">
+                    <h3 class="text-center text-3xl font-black mb-8">Shop by Major</h3>
+                    <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-4 max-w-7xl mx-auto">
+                        <button onclick="filterByMajor('Engineering')" class="p-6 bg-white/5 backdrop-blur-xl border border-white/10 rounded-2xl hover:border-cyan-400/50 transition-all hover:scale-105 group">
+                            <div class="text-4xl mb-3">⚙️</div>
+                            <h4 class="font-bold text-sm group-hover:text-cyan-400">Engineering</h4>
+                        </button>
+                        <button onclick="filterByMajor('Chemistry')" class="p-6 bg-white/5 backdrop-blur-xl border border-white/10 rounded-2xl hover:border-cyan-400/50 transition-all hover:scale-105 group">
+                            <div class="text-4xl mb-3">⚗️</div>
+                            <h4 class="font-bold text-sm group-hover:text-cyan-400">Chemistry</h4>
+                        </button>
+                        <button onclick="filterByMajor('Pharmacy')" class="p-6 bg-white/5 backdrop-blur-xl border border-white/10 rounded-2xl hover:border-cyan-400/50 transition-all hover:scale-105 group">
+                            <div class="text-4xl mb-3">💊</div>
+                            <h4 class="font-bold text-sm group-hover:text-cyan-400">Pharmacy</h4>
+                        </button>
+                        <button onclick="filterByMajor('Physics')" class="p-6 bg-white/5 backdrop-blur-xl border border-white/10 rounded-2xl hover:border-cyan-400/50 transition-all hover:scale-105 group">
+                            <div class="text-4xl mb-3">🔬</div>
+                            <h4 class="font-bold text-sm group-hover:text-cyan-400">Physics</h4>
+                        </button>
+                        <button onclick="filterByMajor('Computer Science')" class="p-6 bg-white/5 backdrop-blur-xl border border-white/10 rounded-2xl hover:border-cyan-400/50 transition-all hover:scale-105 group">
+                            <div class="text-4xl mb-3">💻</div>
+                            <h4 class="font-bold text-sm group-hover:text-cyan-400">Computer Science</h4>
+                        </button>
+                        <button onclick="filterByMajor('Biology')" class="p-6 bg-white/5 backdrop-blur-xl border border-white/10 rounded-2xl hover:border-cyan-400/50 transition-all hover:scale-105 group">
+                            <div class="text-4xl mb-3">🧬</div>
+                            <h4 class="font-bold text-sm group-hover:text-cyan-400">Biology</h4>
+                        </button>
+                        <button onclick="filterByMajor('Art & Design')" class="p-6 bg-white/5 backdrop-blur-xl border border-white/10 rounded-2xl hover:border-cyan-400/50 transition-all hover:scale-105 group">
+                            <div class="text-4xl mb-3">🎨</div>
+                            <h4 class="font-bold text-sm group-hover:text-cyan-400">Art & Design</h4>
+                        </button>
+                        <button onclick="filterByMajor('Architecture')" class="p-6 bg-white/5 backdrop-blur-xl border border-white/10 rounded-2xl hover:border-cyan-400/50 transition-all hover:scale-105 group">
+                            <div class="text-4xl mb-3">📐</div>
+                            <h4 class="font-bold text-sm group-hover:text-cyan-400">Architecture</h4>
+                        </button>
+                        <button onclick="filterByMajor('Music')" class="p-6 bg-white/5 backdrop-blur-xl border border-white/10 rounded-2xl hover:border-cyan-400/50 transition-all hover:scale-105 group">
+                            <div class="text-4xl mb-3">🎵</div>
+                            <h4 class="font-bold text-sm group-hover:text-cyan-400">Music</h4>
+                        </button>
+                        <button onclick="filterByMajor('Photography')" class="p-6 bg-white/5 backdrop-blur-xl border border-white/10 rounded-2xl hover:border-cyan-400/50 transition-all hover:scale-105 group">
+                            <div class="text-4xl mb-3">📷</div>
+                            <h4 class="font-bold text-sm group-hover:text-cyan-400">Photography</h4>
+                        </button>
+                        <button onclick="filterByMajor('Fashion')" class="p-6 bg-white/5 backdrop-blur-xl border border-white/10 rounded-2xl hover:border-cyan-400/50 transition-all hover:scale-105 group">
+                            <div class="text-4xl mb-3">👗</div>
+                            <h4 class="font-bold text-sm group-hover:text-cyan-400">Fashion</h4>
+                        </button>
+                        <button onclick="filterByMajor('Culinary Arts')" class="p-6 bg-white/5 backdrop-blur-xl border border-white/10 rounded-2xl hover:border-cyan-400/50 transition-all hover:scale-105 group">
+                            <div class="text-4xl mb-3">👨‍🍳</div>
+                            <h4 class="font-bold text-sm group-hover:text-cyan-400">Culinary Arts</h4>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Features Section -->
+        <section class="py-20 px-4 bg-gradient-to-b from-transparent to-blue-950/30">
+            <div class="max-w-7xl mx-auto">
+                <div class="text-center mb-16">
+                    <h3 class="text-4xl font-black mb-4">Why Students Choose Us</h3>
+                    <p class="text-gray-400 text-lg">Features designed for academic emergencies</p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                    <div class="group p-8 bg-gradient-to-br from-white/5 to-white/0 backdrop-blur-xl border border-white/10 rounded-3xl hover:border-cyan-400/50 transition-all">
+                        <div class="w-14 h-14 bg-gradient-to-br from-blue-500 to-cyan-400 rounded-2xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform shadow-lg">
+                            <i class="fas fa-clock text-2xl"></i>
+                        </div>
+                        <h4 class="text-xl font-black mb-3">Deadline-Aware</h4>
+                        <p class="text-gray-400">Set your urgency level and get your supplies before your project is due</p>
+                    </div>
+
+                    <div class="group p-8 bg-gradient-to-br from-white/5 to-white/0 backdrop-blur-xl border border-white/10 rounded-3xl hover:border-cyan-400/50 transition-all">
+                        <div class="w-14 h-14 bg-gradient-to-br from-blue-500 to-cyan-400 rounded-2xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform shadow-lg">
+                            <i class="fas fa-search text-2xl"></i>
+                        </div>
+                        <h4 class="text-xl font-black mb-3">Smart Substitutes</h4>
+                        <p class="text-gray-400">Out of stock? We automatically suggest compatible alternatives</p>
+                    </div>
+
+                    <div class="group p-8 bg-gradient-to-br from-white/5 to-white/0 backdrop-blur-xl border border-white/10 rounded-3xl hover:border-cyan-400/50 transition-all">
+                        <div class="w-14 h-14 bg-gradient-to-br from-blue-500 to-cyan-400 rounded-2xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform shadow-lg">
+                            <i class="fas fa-map-marker-alt text-2xl"></i>
+                        </div>
+                        <h4 class="text-xl font-black mb-3">Live Tracking</h4>
+                        <p class="text-gray-400">Watch your delivery in real-time with precise ETA updates</p>
+                    </div>
+
+                    <div class="group p-8 bg-gradient-to-br from-white/5 to-white/0 backdrop-blur-xl border border-white/10 rounded-3xl hover:border-cyan-400/50 transition-all">
+                        <div class="w-14 h-14 bg-gradient-to-br from-blue-500 to-cyan-400 rounded-2xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform shadow-lg">
+                            <i class="fas fa-check-circle text-2xl"></i>
+                        </div>
+                        <h4 class="text-xl font-black mb-3">Verified Suppliers</h4>
+                        <p class="text-gray-400">All suppliers are verified for quality and safety compliance</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Supplier Portal Section (Hidden by default) -->
+        <section id="supplier-section" class="hidden py-20 px-4">
+            <div class="max-w-6xl mx-auto">
+                <!-- Back Button -->
+                <button onclick="showSection('home')" class="mb-6 px-6 py-3 bg-white/5 border border-white/10 rounded-2xl hover:border-cyan-400 transition-all inline-flex items-center gap-2">
+                    <i class="fas fa-arrow-left"></i> Back to Home
+                </button>
+
+                <!-- Header -->
+                <div class="text-center mb-12">
+                    <div class="inline-block mb-4 px-6 py-2 bg-gradient-to-r from-purple-500/20 to-pink-500/20 border border-purple-500/30 rounded-full text-sm font-bold text-purple-400">
+                        <i class="fas fa-store mr-2"></i> Supplier Portal
+                    </div>
+                    <h2 class="text-5xl font-black mb-4">List Your Products</h2>
+                    <p class="text-xl text-gray-300">Reach thousands of students who need your supplies urgently</p>
+                </div>
+
+                <!-- Supplier Dashboard Toggle -->
+                <div class="flex justify-center gap-4 mb-8">
+                    <button onclick="toggleSupplierView('add')" id="supplier-add-btn" class="px-8 py-3 bg-gradient-to-r from-blue-500 to-cyan-400 rounded-full font-bold shadow-lg">
+                        <i class="fas fa-plus mr-2"></i> Add New Item
+                    </button>
+                    <button onclick="toggleSupplierView('list')" id="supplier-list-btn" class="px-8 py-3 bg-white/5 border border-white/10 rounded-full font-bold hover:bg-white/10 transition-all">
+                        <i class="fas fa-list mr-2"></i> My Items
+                    </button>
+                </div>
+
+                <!-- Add Item Form -->
+                <div id="supplier-add-form" class="max-w-2xl mx-auto bg-gradient-to-br from-white/5 to-white/0 backdrop-blur-xl border border-white/10 rounded-3xl p-8">
+                    <h3 class="text-2xl font-black mb-6">Add New Item</h3>
+                    
+                    <form onsubmit="addSupplierItem(event)" class="space-y-6">
+                        <!-- Field/Major Selection -->
+                        <div>
+                            <label class="block text-sm font-bold text-gray-300 mb-2">
+                                <i class="fas fa-graduation-cap mr-2 text-cyan-400"></i> Select Major/Field *
+                            </label>
+                            <select id="supplier-major" required class="w-full px-4 py-3 bg-white/5 border border-white/10 rounded-xl text-white focus:border-cyan-400 focus:outline-none">
+                                <option value="">Choose a major...</option>
+                                <option value="Engineering">⚙️ Engineering</option>
+                                <option value="Chemistry">⚗️ Chemistry</option>
+                                <option value="Physics">🔬 Physics</option>
+                                <option value="Computer Science">💻 Computer Science</option>
+                                <option value="Biology">🧬 Biology</option>
+                                <option value="Art & Design">🎨 Art & Design</option>
+                                <option value="Architecture">📐 Architecture</option>
+                                <option value="Music">🎵 Music</option>
+                                <option value="Photography">📷 Photography</option>
+                                <option value="Fashion">👗 Fashion</option>
+                                <option value="Culinary Arts">👨‍🍳 Culinary Arts</option>
+                            </select>
+                        </div>
+
+                        <!-- Item Name -->
+                        <div>
+                            <label class="block text-sm font-bold text-gray-300 mb-2">
+                                <i class="fas fa-box mr-2 text-cyan-400"></i> Item Name *
+                            </label>
+                            <input 
+                                type="text" 
+                                id="supplier-item-name" 
+                                required
+                                placeholder="e.g., Professional Acrylic Paint Set"
+                                class="w-full px-4 py-3 bg-white/5 border border-white/10 rounded-xl text-white placeholder-gray-500 focus:border-cyan-400 focus:outline-none"
+                            >
+                        </div>
+
+                        <!-- Category -->
+                        <div>
+                            <label class="block text-sm font-bold text-gray-300 mb-2">
+                                <i class="fas fa-tag mr-2 text-cyan-400"></i> Category *
+                            </label>
+                            <input 
+                                type="text" 
+                                id="supplier-category" 
+                                required
+                                placeholder="e.g., Paints, Electronics, Tools"
+                                class="w-full px-4 py-3 bg-white/5 border border-white/10 rounded-xl text-white placeholder-gray-500 focus:border-cyan-400 focus:outline-none"
+                            >
+                        </div>
+
+                        <!-- Description -->
+                        <div>
+                            <label class="block text-sm font-bold text-gray-300 mb-2">
+                                <i class="fas fa-align-left mr-2 text-cyan-400"></i> Description *
+                            </label>
+                            <textarea 
+                                id="supplier-description" 
+                                required
+                                rows="3"
+                                placeholder="Detailed description of your product..."
+                                class="w-full px-4 py-3 bg-white/5 border border-white/10 rounded-xl text-white placeholder-gray-500 focus:border-cyan-400 focus:outline-none resize-none"
+                            ></textarea>
+                        </div>
+
+                        <!-- Price and Stock -->
+                        <div class="grid grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-sm font-bold text-gray-300 mb-2">
+                                    <i class="fas fa-dollar-sign mr-2 text-cyan-400"></i> Price *
+                                </label>
+                                <input 
+                                    type="number" 
+                                    id="supplier-price" 
+                                    required
+                                    step="0.01"
+                                    min="0"
+                                    placeholder="0.00"
+                                    class="w-full px-4 py-3 bg-white/5 border border-white/10 rounded-xl text-white placeholder-gray-500 focus:border-cyan-400 focus:outline-none"
+                                >
+                            </div>
+                            <div>
+                                <label class="block text-sm font-bold text-gray-300 mb-2">
+                                    <i class="fas fa-warehouse mr-2 text-cyan-400"></i> Stock Quantity *
+                                </label>
+                                <input 
+                                    type="number" 
+                                    id="supplier-stock" 
+                                    required
+                                    min="0"
+                                    placeholder="100"
+                                    class="w-full px-4 py-3 bg-white/5 border border-white/10 rounded-xl text-white placeholder-gray-500 focus:border-cyan-400 focus:outline-none"
+                                >
+                            </div>
+                        </div>
+
+                        <!-- Emoji Icon -->
+                        <div>
+                            <label class="block text-sm font-bold text-gray-300 mb-2">
+                                <i class="fas fa-icons mr-2 text-cyan-400"></i> Icon (Emoji) *
+                            </label>
+                            <input 
+                                type="text" 
+                                id="supplier-icon" 
+                                required
+                                placeholder="🎨"
+                                maxlength="2"
+                                class="w-full px-4 py-3 bg-white/5 border border-white/10 rounded-xl text-white placeholder-gray-500 focus:border-cyan-400 focus:outline-none text-center text-4xl"
+                            >
+                            <p class="text-xs text-gray-500 mt-1">Enter a single emoji to represent your item</p>
+                        </div>
+
+                        <!-- Submit Button -->
+                        <button 
+                            type="submit"
+                            class="w-full px-8 py-4 bg-gradient-to-r from-blue-500 to-cyan-400 rounded-xl font-black text-lg hover:shadow-xl hover:shadow-blue-500/50 transition-all transform hover:scale-105"
+                        >
+                            <i class="fas fa-check mr-2"></i> Add Item to Catalog
+                        </button>
+                    </form>
+                </div>
+
+                <!-- My Items List -->
+                <div id="supplier-items-list" class="hidden">
+                    <div class="flex justify-between items-center mb-6">
+                        <h3 class="text-2xl font-black">My Listed Items</h3>
+                        <div class="px-4 py-2 bg-cyan-500/20 text-cyan-400 rounded-full font-bold">
+                            <span id="supplier-items-count">0</span> Items
+                        </div>
+                    </div>
+
+                    <div id="supplier-items-grid" class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <!-- Supplier items will be rendered here -->
+                    </div>
+
+                    <div id="supplier-empty-state" class="text-center py-16">
+                        <div class="text-6xl mb-4">📦</div>
+                        <h4 class="text-2xl font-black mb-2">No Items Listed Yet</h4>
+                        <p class="text-gray-400 mb-6">Start by adding your first item to the catalog</p>
+                        <button onclick="toggleSupplierView('add')" class="px-8 py-3 bg-gradient-to-r from-blue-500 to-cyan-400 rounded-full font-bold hover:shadow-lg transition-all">
+                            <i class="fas fa-plus mr-2"></i> Add Your First Item
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Success Message -->
+                <div id="supplier-success-message" class="hidden fixed top-24 left-1/2 transform -translate-x-1/2 bg-gradient-to-r from-green-500 to-emerald-400 text-white px-8 py-4 rounded-2xl shadow-2xl font-bold z-50">
+                    <i class="fas fa-check-circle mr-2"></i> Item added successfully!
+                </div>
+            </div>
+        </section>
+
+        <!-- Catalog Section (Hidden by default) -->
+        <section id="catalog-section" class="hidden py-20 px-4">
+            <div class="max-w-7xl mx-auto">
+                <!-- Back Button -->
+                <button onclick="showSection('home')" class="mb-6 px-6 py-3 bg-white/5 border border-white/10 rounded-2xl hover:border-cyan-400 transition-all inline-flex items-center gap-2">
+                    <i class="fas fa-arrow-left"></i> Back to Home
+                </button>
+
+                <!-- Search Bar -->
+                <div class="mb-8">
+                    <div class="flex gap-4 max-w-3xl mx-auto">
+                        <div class="flex-1 relative">
+                            <input 
+                                type="text" 
+                                id="search-input"
+                                placeholder="Search for components, chemicals, or tools..."
+                                class="w-full px-6 py-4 bg-white/5 backdrop-blur-xl border border-white/10 rounded-2xl text-white placeholder-gray-400 focus:border-cyan-400 focus:outline-none"
+                                onkeyup="searchItems()"
+                            >
+                            <i class="fas fa-search absolute right-6 top-1/2 transform -translate-y-1/2 text-gray-400"></i>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Filter Badges -->
+                <div class="flex flex-wrap gap-3 mb-8 justify-center" id="filter-badges">
+                    <button onclick="filterByMajor('All')" class="px-4 py-2 bg-cyan-500 text-white rounded-full font-semibold">All Items</button>
+                </div>
+
+                <!-- Items Grid -->
+                <div id="items-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <!-- Items will be dynamically inserted here -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Cart Section -->
+        <div id="cart-sidebar" class="fixed right-0 top-0 h-full w-96 bg-slate-900 border-l border-white/10 transform translate-x-full transition-transform duration-300 z-50 overflow-y-auto">
+            <div class="p-6">
+                <div class="flex justify-between items-center mb-6">
+                    <h3 class="text-2xl font-black">Your Cart</h3>
+                    <button onclick="toggleCart()" class="text-gray-400 hover:text-white">
+                        <i class="fas fa-times text-xl"></i>
+                    </button>
+                </div>
+
+                <div id="cart-items" class="space-y-4 mb-6">
+                    <!-- Cart items will be dynamically inserted -->
+                </div>
+
+                <div class="border-t border-white/10 pt-4 space-y-2">
+                    <div class="flex justify-between text-sm">
+                        <span class="text-gray-400">Subtotal</span>
+                        <span id="cart-subtotal">$0.00</span>
+                    </div>
+                    <div class="flex justify-between text-sm">
+                        <span class="text-gray-400">Delivery Fee</span>
+                        <span id="cart-delivery-fee">$8.00</span>
+                    </div>
+                    <div class="flex justify-between text-xl font-black pt-2">
+                        <span>Total</span>
+                        <span id="cart-total" class="text-cyan-400">$8.00</span>
+                    </div>
+                </div>
+
+                <button onclick="checkout()" class="w-full mt-6 px-6 py-4 bg-gradient-to-r from-blue-500 to-cyan-400 rounded-2xl font-black text-lg hover:shadow-xl transition-all">
+                    Checkout <i class="fas fa-arrow-right ml-2"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Floating Cart Button -->
+        <button onclick="toggleCart()" id="cart-button" class="fixed bottom-6 right-6 w-16 h-16 bg-gradient-to-r from-blue-500 to-cyan-400 rounded-full shadow-2xl shadow-blue-500/50 flex items-center justify-center hover:scale-110 transition-transform z-40">
+            <i class="fas fa-shopping-cart text-xl"></i>
+            <span id="cart-count" class="absolute -top-2 -right-2 w-8 h-8 bg-red-500 rounded-full flex items-center justify-center text-sm font-black">0</span>
+        </button>
+
+        <!-- Order Tracking Modal -->
+        <div id="tracking-modal" class="hidden fixed inset-0 bg-black/80 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+            <div class="bg-gradient-to-br from-slate-900 to-blue-900 border border-cyan-400/30 rounded-3xl max-w-2xl w-full p-8">
+                <div class="flex justify-between items-center mb-6">
+                    <h3 class="text-3xl font-black">Order Tracking</h3>
+                    <button onclick="closeTracking()" class="text-gray-400 hover:text-white">
+                        <i class="fas fa-times text-xl"></i>
+                    </button>
+                </div>
+
+                <div class="space-y-6">
+                    <!-- Order Status -->
+                    <div class="bg-white/5 rounded-2xl p-6">
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="text-gray-400">Order #</span>
+                            <span class="font-bold" id="order-number">ORD-20260202-0042</span>
+                        </div>
+                        <div class="flex items-center justify-between">
+                            <span class="text-gray-400">Status</span>
+                            <span class="px-4 py-2 bg-yellow-500/20 text-yellow-400 rounded-full font-bold" id="order-status">
+                                <i class="fas fa-truck mr-2"></i>In Transit
+                            </span>
+                        </div>
+                    </div>
+
+                    <!-- Progress Timeline -->
+                    <div class="space-y-4">
+                        <div class="flex items-start gap-4">
+                            <div class="w-12 h-12 bg-cyan-400 rounded-full flex items-center justify-center flex-shrink-0">
+                                <i class="fas fa-check text-slate-900"></i>
+                            </div>
+                            <div class="flex-1">
+                                <h4 class="font-bold mb-1">Order Confirmed</h4>
+                                <p class="text-sm text-gray-400">2:00 PM</p>
+                            </div>
+                        </div>
+
+                        <div class="ml-6 w-0.5 h-8 bg-cyan-400"></div>
+
+                        <div class="flex items-start gap-4">
+                            <div class="w-12 h-12 bg-cyan-400 rounded-full flex items-center justify-center flex-shrink-0">
+                                <i class="fas fa-box text-slate-900"></i>
+                            </div>
+                            <div class="flex-1">
+                                <h4 class="font-bold mb-1">Picked Up</h4>
+                                <p class="text-sm text-gray-400">2:15 PM</p>
+                            </div>
+                        </div>
+
+                        <div class="ml-6 w-0.5 h-8 bg-cyan-400 animate-pulse"></div>
+
+                        <div class="flex items-start gap-4">
+                            <div class="w-12 h-12 bg-cyan-400/30 border-2 border-cyan-400 rounded-full flex items-center justify-center flex-shrink-0 animate-pulse">
+                                <i class="fas fa-truck text-cyan-400"></i>
+                            </div>
+                            <div class="flex-1">
+                                <h4 class="font-bold mb-1">In Transit</h4>
+                                <p class="text-sm text-cyan-400">Arriving in 15 minutes</p>
+                            </div>
+                        </div>
+
+                        <div class="ml-6 w-0.5 h-8 bg-white/10"></div>
+
+                        <div class="flex items-start gap-4 opacity-50">
+                            <div class="w-12 h-12 bg-white/10 rounded-full flex items-center justify-center flex-shrink-0">
+                                <i class="fas fa-home text-gray-400"></i>
+                            </div>
+                            <div class="flex-1">
+                                <h4 class="font-bold mb-1">Delivered</h4>
+                                <p class="text-sm text-gray-400">Pending</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Courier Info -->
+                    <div class="bg-gradient-to-r from-blue-500/10 to-cyan-500/10 border border-cyan-400/30 rounded-2xl p-6">
+                        <h4 class="font-bold mb-4">Your Courier</h4>
+                        <div class="flex items-center gap-4">
+                            <div class="w-16 h-16 bg-gradient-to-br from-blue-500 to-cyan-400 rounded-full flex items-center justify-center text-2xl font-black">
+                                MD
+                            </div>
+                            <div class="flex-1">
+                                <h5 class="font-bold">Mike Driver</h5>
+                                <p class="text-sm text-gray-400">Scooter • 2.3 km away</p>
+                            </div>
+                            <button class="w-12 h-12 bg-white/10 rounded-full flex items-center justify-center hover:bg-white/20 transition-all">
+                                <i class="fas fa-phone text-cyan-400"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Footer -->
+    <footer class="border-t border-white/10 backdrop-blur-xl bg-white/5 py-12 px-4 mt-20">
+        <div class="max-w-7xl mx-auto">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8 mb-8">
+                <div>
+                    <h4 class="font-black text-lg mb-4">AcademicRush</h4>
+                    <p class="text-sm text-gray-400 leading-relaxed">
+                        Emergency academic supplies delivered to students in record time.
+                    </p>
+                </div>
+                
+                <div>
+                    <h5 class="font-bold mb-4">For Students</h5>
+                    <ul class="space-y-2 text-sm text-gray-400">
+                        <li><a href="#" class="hover:text-cyan-400 transition-colors">How It Works</a></li>
+                        <li><a href="#" class="hover:text-cyan-400 transition-colors">Pricing</a></li>
+                        <li><a href="#" class="hover:text-cyan-400 transition-colors">Major Catalog</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h5 class="font-bold mb-4">For Partners</h5>
+                    <ul class="space-y-2 text-sm text-gray-400">
+                        <li><a href="#" class="hover:text-cyan-400 transition-colors">Become a Supplier</a></li>
+                        <li><a href="#" class="hover:text-cyan-400 transition-colors">Deliver with Us</a></li>
+                        <li><a href="#" class="hover:text-cyan-400 transition-colors">API Access</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h5 class="font-bold mb-4">Support</h5>
+                    <ul class="space-y-2 text-sm text-gray-400">
+                        <li><a href="#" class="hover:text-cyan-400 transition-colors">Help Center</a></li>
+                        <li><a href="#" class="hover:text-cyan-400 transition-colors">Safety Guidelines</a></li>
+                        <li><a href="#" class="hover:text-cyan-400 transition-colors">Contact Us</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="border-t border-white/10 pt-8 flex flex-col sm:flex-row justify-between items-center gap-4">
+                <p class="text-sm text-gray-500">
+                    © 2026 AcademicRush. All rights reserved.
+                </p>
+                <div class="flex gap-6 text-sm text-gray-500">
+                    <a href="#" class="hover:text-cyan-400 transition-colors">Privacy</a>
+                    <a href="#" class="hover:text-cyan-400 transition-colors">Terms</a>
+                    <a href="#" class="hover:text-cyan-400 transition-colors">Legal</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Mock Data
+        const items = [
+            // Engineering
+            { id: 1, name: '2N2222 NPN Transistor', major: 'Engineering', category: 'Electronics', price: 0.25, image: '⚡', stock: 150, description: 'General purpose NPN transistor, 40V, 800mA' },
+            { id: 2, name: 'Arduino Uno R3', major: 'Engineering', category: 'Microcontrollers', price: 24.99, image: '🔌', stock: 45, description: 'ATmega328P-based microcontroller board' },
+            { id: 3, name: 'Breadboard 830 Points', major: 'Engineering', category: 'Prototyping', price: 4.50, image: '📋', stock: 89, description: 'Solderless breadboard for circuit prototyping' },
+            { id: 4, name: 'LED Assortment Pack', major: 'Engineering', category: 'Components', price: 8.99, image: '💡', stock: 120, description: '100 LEDs in various colors' },
+            
+            // Chemistry
+            { id: 5, name: 'Hydrochloric Acid 0.5M', major: 'Chemistry', category: 'Reagents', price: 12.50, image: '🧪', stock: 30, description: 'Dilute HCl for lab experiments' },
+            { id: 6, name: 'pH Test Strips', major: 'Chemistry', category: 'Testing', price: 6.99, image: '📊', stock: 200, description: 'pH 1-14 indicator strips' },
+            { id: 7, name: 'Beaker Set (5pc)', major: 'Chemistry', category: 'Glassware', price: 18.99, image: '🥤', stock: 55, description: 'Borosilicate glass beakers' },
+            
+            // Physics
+            { id: 8, name: 'Digital Multimeter', major: 'Physics', category: 'Measurement', price: 29.99, image: '📏', stock: 38, description: 'Voltage, current, and resistance meter' },
+            { id: 9, name: 'Oscilloscope Probe', major: 'Physics', category: 'Measurement', price: 15.99, image: '📡', stock: 62, description: '10X passive probe for oscilloscopes' },
+            
+            // Computer Science
+            { id: 10, name: 'USB-C Cable 2m', major: 'Computer Science', category: 'Cables', price: 7.99, image: '🔌', stock: 180, description: 'USB 3.1 Gen 2 data cable' },
+            { id: 11, name: 'Raspberry Pi 4 (4GB)', major: 'Computer Science', category: 'Single Board Computers', price: 55.00, image: '💻', stock: 28, description: 'Quad-core ARM Cortex-A72' },
+            
+            // Biology
+            { id: 12, name: 'Micropipette Set', major: 'Biology', category: 'Lab Equipment', price: 89.99, image: '💉', stock: 15, description: 'Variable volume pipettes 0.5-10μL' },
+            
+            // Art & Design
+            { id: 13, name: 'Professional Acrylic Paint Set', major: 'Art & Design', category: 'Paints', price: 45.99, image: '🎨', stock: 65, description: '24 colors, 75ml tubes, artist grade pigments' },
+            { id: 14, name: 'Winsor & Newton Series 7 Brush #4', major: 'Art & Design', category: 'Brushes', price: 32.50, image: '🖌️', stock: 28, description: 'Kolinsky sable watercolor brush, finest quality' },
+            { id: 15, name: 'Stretched Canvas 18x24"', major: 'Art & Design', category: 'Canvas', price: 18.99, image: '🖼️', stock: 42, description: 'Triple-primed cotton, gallery wrapped' },
+            { id: 16, name: 'Oil Paint Starter Set', major: 'Art & Design', category: 'Paints', price: 52.99, image: '🎨', stock: 35, description: '12 essential colors, 37ml tubes' },
+            { id: 17, name: 'Watercolor Paper Pad A3', major: 'Art & Design', category: 'Paper', price: 24.99, image: '📄', stock: 58, description: '300gsm cold-pressed, 20 sheets' },
+            { id: 18, name: 'Charcoal Drawing Set', major: 'Art & Design', category: 'Drawing', price: 16.99, image: '✏️', stock: 72, description: 'Vine, compressed charcoal & blending tools' },
+            { id: 19, name: 'Titanium White Paint 200ml', major: 'Art & Design', category: 'Paints', price: 28.50, image: '⚪', stock: 45, description: 'Heavy-body acrylic, high opacity' },
+            { id: 20, name: 'Palette Knife Set (5pc)', major: 'Art & Design', category: 'Tools', price: 21.99, image: '🔪', stock: 38, description: 'Professional steel, various shapes' },
+            { id: 21, name: 'Gesso Primer 500ml', major: 'Art & Design', category: 'Primers', price: 14.99, image: '🥛', stock: 68, description: 'Acrylic primer for canvas preparation' },
+            { id: 22, name: 'Gouache Paint Set', major: 'Art & Design', category: 'Paints', price: 38.99, image: '🎨', stock: 32, description: '12 opaque watercolors, 15ml tubes' },
+            
+            // Architecture
+            { id: 23, name: 'Architectural Scale Ruler', major: 'Architecture', category: 'Drafting', price: 18.50, image: '📐', stock: 55, description: 'Aluminum triangular scale, imperial' },
+            { id: 24, name: 'Foam Core Board 20x30"', major: 'Architecture', category: 'Model Making', price: 8.99, image: '📋', stock: 95, description: '3/16" thick, white, acid-free' },
+            { id: 25, name: 'X-Acto Knife Set', major: 'Architecture', category: 'Cutting Tools', price: 15.99, image: '🔪', stock: 68, description: 'Precision knife with 15 blades' },
+            { id: 26, name: 'Drafting Pencil Lead 2mm', major: 'Architecture', category: 'Drawing', price: 6.50, image: '✏️', stock: 125, description: 'HB grade, 12 pieces per tube' },
+            { id: 27, name: 'Vellum Paper Roll 12"x50yd', major: 'Architecture', category: 'Paper', price: 42.99, image: '📜', stock: 22, description: '16lb translucent drafting paper' },
+            { id: 28, name: 'Balsa Wood Sheet Set', major: 'Architecture', category: 'Model Making', price: 24.99, image: '🪵', stock: 48, description: '1/8" thickness, 10 sheets 4x36"' },
+            
+            // Music
+            { id: 29, name: 'Guitar Strings (Elixir)', major: 'Music', category: 'Strings', price: 14.99, image: '🎸', stock: 88, description: 'Phosphor bronze, light gauge .012-.053' },
+            { id: 30, name: 'Drum Sticks 5A', major: 'Music', category: 'Accessories', price: 12.50, image: '🥁', stock: 102, description: 'Hickory wood, nylon tip, classic' },
+            { id: 31, name: 'Reed Box - Clarinet #3', major: 'Music', category: 'Reeds', price: 28.99, image: '🎵', stock: 36, description: 'Vandoren traditional, box of 10' },
+            { id: 32, name: 'Rosin for Violin/Viola', major: 'Music', category: 'Accessories', price: 8.50, image: '🎻', stock: 64, description: 'Light amber, professional grade' },
+            { id: 33, name: 'Music Manuscript Paper', major: 'Music', category: 'Sheet Music', price: 9.99, image: '📝', stock: 78, description: '12-stave, 50 sheets, perforated' },
+            
+            // Photography
+            { id: 34, name: 'SD Card 128GB UHS-II', major: 'Photography', category: 'Memory', price: 45.99, image: '💾', stock: 92, description: '300MB/s read, V90 rated for 8K' },
+            { id: 35, name: 'Camera Lens Cleaner Kit', major: 'Photography', category: 'Maintenance', price: 18.99, image: '🧼', stock: 115, description: 'Microfiber cloths, solution, brush' },
+            { id: 36, name: 'Gray Card 18% Set', major: 'Photography', category: 'Color Balance', price: 12.50, image: '⬜', stock: 58, description: 'White balance reference, 3 sizes' },
+            { id: 37, name: 'Remote Shutter Release', major: 'Photography', category: 'Accessories', price: 24.99, image: '📷', stock: 44, description: 'Wireless, compatible with Canon/Nikon' },
+            
+            // Fashion
+            { id: 38, name: 'Fabric Shears 10"', major: 'Fashion', category: 'Cutting Tools', price: 32.99, image: '✂️', stock: 52, description: 'Professional dressmaking scissors' },
+            { id: 39, name: 'Dress Form - Medium', major: 'Fashion', category: 'Display', price: 89.99, image: '👗', stock: 18, description: 'Adjustable mannequin, size 8-10' },
+            { id: 40, name: 'Seam Ripper Set', major: 'Fashion', category: 'Tools', price: 8.99, image: '🪡', stock: 96, description: '3 sizes, ergonomic grip' },
+            { id: 41, name: 'Muslin Fabric 5 yards', major: 'Fashion', category: 'Fabric', price: 22.50, image: '🧵', stock: 64, description: 'Unbleached cotton for pattern testing' },
+            { id: 42, name: 'Tailor\'s Chalk', major: 'Fashion', category: 'Marking', price: 6.99, image: '✏️', stock: 132, description: 'Triangle shape, assorted colors, 10pc' },
+            
+            // Culinary Arts
+            { id: 43, name: 'Chef Knife 8" Damascus', major: 'Culinary Arts', category: 'Knives', price: 78.99, image: '🔪', stock: 28, description: 'Professional Japanese steel, razor sharp' },
+            { id: 44, name: 'Digital Kitchen Scale', major: 'Culinary Arts', category: 'Measurement', price: 24.99, image: '⚖️', stock: 62, description: 'Precise to 1g, 11lb capacity' },
+            { id: 45, name: 'Silicone Spatula Set', major: 'Culinary Arts', category: 'Utensils', price: 16.99, image: '🥄', stock: 88, description: 'Heat-resistant to 600°F, 5 pieces' },
+            { id: 46, name: 'Piping Tips Set (52pc)', major: 'Culinary Arts', category: 'Decorating', price: 21.99, image: '🧁', stock: 45, description: 'Stainless steel, includes bags & coupler' },
+            { id: 47, name: 'Microplane Grater/Zester', major: 'Culinary Arts', category: 'Tools', price: 14.50, image: '🧀', stock: 72, description: 'Ultra-sharp etched blades' },
+            { id: 48, name: 'Candy Thermometer', major: 'Culinary Arts', category: 'Measurement', price: 18.99, image: '🌡️', stock: 54, description: 'Glass, 100-400°F range with clip' }
+        ];
+
+        let cart = [];
+        let currentUrgency = '1hour';
+        let currentFilter = 'All';
+        let supplierItems = []; // Store supplier's own items
+        let nextItemId = 49; // Continue from existing items
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', () => {
+            renderItems(items);
+            loadSupplierItems();
+        });
+
+        // Supplier Portal Functions
+        function toggleSupplierView(view) {
+            const addBtn = document.getElementById('supplier-add-btn');
+            const listBtn = document.getElementById('supplier-list-btn');
+            const addForm = document.getElementById('supplier-add-form');
+            const itemsList = document.getElementById('supplier-items-list');
+
+            if (view === 'add') {
+                addBtn.className = 'px-8 py-3 bg-gradient-to-r from-blue-500 to-cyan-400 rounded-full font-bold shadow-lg';
+                listBtn.className = 'px-8 py-3 bg-white/5 border border-white/10 rounded-full font-bold hover:bg-white/10 transition-all';
+                addForm.classList.remove('hidden');
+                itemsList.classList.add('hidden');
+            } else {
+                addBtn.className = 'px-8 py-3 bg-white/5 border border-white/10 rounded-full font-bold hover:bg-white/10 transition-all';
+                listBtn.className = 'px-8 py-3 bg-gradient-to-r from-blue-500 to-cyan-400 rounded-full font-bold shadow-lg';
+                addForm.classList.add('hidden');
+                itemsList.classList.remove('hidden');
+                renderSupplierItems();
+            }
+        }
+
+        function addSupplierItem(event) {
+            event.preventDefault();
+
+            const newItem = {
+                id: nextItemId++,
+                name: document.getElementById('supplier-item-name').value,
+                major: document.getElementById('supplier-major').value,
+                category: document.getElementById('supplier-category').value,
+                price: parseFloat(document.getElementById('supplier-price').value),
+                image: document.getElementById('supplier-icon').value,
+                stock: parseInt(document.getElementById('supplier-stock').value),
+                description: document.getElementById('supplier-description').value,
+                isSupplierItem: true
+            };
+
+            // Add to supplier items
+            supplierItems.push(newItem);
+            
+            // Add to main catalog
+            items.push(newItem);
+
+            // Save to localStorage
+            localStorage.setItem('supplierItems', JSON.stringify(supplierItems));
+            localStorage.setItem('nextItemId', nextItemId);
+
+            // Show success message
+            showSuccessMessage();
+
+            // Reset form
+            event.target.reset();
+
+            // Update counter
+            document.getElementById('supplier-items-count').textContent = supplierItems.length;
+
+            // Switch to list view
+            toggleSupplierView('list');
+        }
+
+        function loadSupplierItems() {
+            const saved = localStorage.getItem('supplierItems');
+            const savedId = localStorage.getItem('nextItemId');
+            
+            if (saved) {
+                supplierItems = JSON.parse(saved);
+                // Add supplier items to main catalog
+                supplierItems.forEach(item => {
+                    if (!items.find(i => i.id === item.id)) {
+                        items.push(item);
+                    }
+                });
+            }
+            
+            if (savedId) {
+                nextItemId = parseInt(savedId);
+            }
+
+            document.getElementById('supplier-items-count').textContent = supplierItems.length;
+        }
+
+        function renderSupplierItems() {
+            const grid = document.getElementById('supplier-items-grid');
+            const emptyState = document.getElementById('supplier-empty-state');
+
+            if (supplierItems.length === 0) {
+                grid.innerHTML = '';
+                emptyState.classList.remove('hidden');
+                return;
+            }
+
+            emptyState.classList.add('hidden');
+            grid.innerHTML = supplierItems.map(item => `
+                <div class="bg-gradient-to-br from-white/5 to-white/0 backdrop-blur-xl border border-white/10 rounded-2xl overflow-hidden">
+                    <div class="h-32 bg-gradient-to-br from-purple-500/20 to-pink-500/20 flex items-center justify-center text-5xl">
+                        ${item.image}
+                    </div>
+                    <div class="p-6">
+                        <div class="flex items-start justify-between mb-2">
+                            <div class="flex-1">
+                                <h4 class="font-bold text-lg mb-1">${item.name}</h4>
+                                <p class="text-xs text-purple-400 mb-2">
+                                    <i class="fas fa-graduation-cap mr-1"></i> ${item.major}
+                                </p>
+                            </div>
+                            <span class="px-2 py-1 bg-cyan-500/20 text-cyan-400 text-xs rounded-full">${item.stock} left</span>
+                        </div>
+                        <p class="text-sm text-gray-400 mb-4">${item.description}</p>
+                        <div class="flex items-center justify-between">
+                            <span class="text-2xl font-black text-cyan-400">$${item.price.toFixed(2)}</span>
+                            <div class="flex gap-2">
+                                <button onclick="editSupplierItem(${item.id})" class="px-4 py-2 bg-white/5 border border-white/10 rounded-lg hover:bg-white/10 transition-all">
+                                    <i class="fas fa-edit"></i>
+                                </button>
+                                <button onclick="deleteSupplierItem(${item.id})" class="px-4 py-2 bg-red-500/20 border border-red-500/30 text-red-400 rounded-lg hover:bg-red-500/30 transition-all">
+                                    <i class="fas fa-trash"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="mt-4 pt-4 border-t border-white/10">
+                            <div class="flex items-center gap-2 text-sm text-gray-400">
+                                <i class="fas fa-tag"></i>
+                                <span>${item.category}</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function deleteSupplierItem(itemId) {
+            if (!confirm('Are you sure you want to delete this item?')) return;
+
+            // Remove from supplier items
+            supplierItems = supplierItems.filter(item => item.id !== itemId);
+            
+            // Remove from main catalog
+            const index = items.findIndex(item => item.id === itemId);
+            if (index > -1) {
+                items.splice(index, 1);
+            }
+
+            // Save to localStorage
+            localStorage.setItem('supplierItems', JSON.stringify(supplierItems));
+
+            // Update UI
+            renderSupplierItems();
+            document.getElementById('supplier-items-count').textContent = supplierItems.length;
+            
+            // Show feedback
+            showSuccessMessage('Item deleted successfully!');
+        }
+
+        function editSupplierItem(itemId) {
+            const item = supplierItems.find(i => i.id === itemId);
+            if (!item) return;
+
+            // Populate form
+            document.getElementById('supplier-item-name').value = item.name;
+            document.getElementById('supplier-major').value = item.major;
+            document.getElementById('supplier-category').value = item.category;
+            document.getElementById('supplier-description').value = item.description;
+            document.getElementById('supplier-price').value = item.price;
+            document.getElementById('supplier-stock').value = item.stock;
+            document.getElementById('supplier-icon').value = item.image;
+
+            // Delete the item (we'll re-add it when they submit)
+            deleteSupplierItem(itemId);
+
+            // Switch to add view
+            toggleSupplierView('add');
+        }
+
+        function showSuccessMessage(message = 'Item added successfully!') {
+            const successMsg = document.getElementById('supplier-success-message');
+            successMsg.textContent = message;
+            successMsg.classList.remove('hidden');
+            
+            setTimeout(() => {
+                successMsg.classList.add('hidden');
+            }, 3000);
+        }
+
+        // Section Navigation
+        function showSection(section) {
+            const sections = ['home-section', 'catalog-section', 'supplier-section'];
+            sections.forEach(s => {
+                document.getElementById(s).classList.add('hidden');
+            });
+            document.getElementById(`${section}-section`).classList.remove('hidden');
+            
+            if (section === 'catalog') {
+                renderItems(items);
+            } else if (section === 'supplier') {
+                toggleSupplierView('add');
+            }
+        }
+
+        // Urgency Selection
+        function selectUrgency(urgency) {
+            currentUrgency = urgency;
+            document.querySelectorAll('.urgency-btn').forEach(btn => {
+                btn.className = 'urgency-btn p-6 rounded-2xl border-2 border-white/10 bg-white/5 hover:border-white/20 transition-all duration-300 relative';
+            });
+            
+            const selected = document.getElementById(`urgency-${urgency}`);
+            if (urgency === '30min') {
+                selected.className = 'urgency-btn p-6 rounded-2xl border-2 border-cyan-400 bg-gradient-to-br from-red-500/20 to-orange-500/20 shadow-xl shadow-cyan-500/20 scale-105 relative';
+            } else if (urgency === '1hour') {
+                selected.className = 'urgency-btn p-6 rounded-2xl border-2 border-cyan-400 bg-gradient-to-br from-yellow-500/20 to-amber-500/20 shadow-xl shadow-cyan-500/20 scale-105 relative';
+            } else {
+                selected.className = 'urgency-btn p-6 rounded-2xl border-2 border-cyan-400 bg-gradient-to-br from-green-500/20 to-emerald-500/20 shadow-xl shadow-cyan-500/20 scale-105 relative';
+            }
+            
+            selected.innerHTML += '<div class="absolute -top-2 -right-2 w-6 h-6 bg-cyan-400 rounded-full flex items-center justify-center"><i class="fas fa-check text-xs text-slate-900"></i></div>';
+            
+            updateDeliveryFee();
+        }
+
+        // Filter by Major
+        function filterByMajor(major) {
+            currentFilter = major;
+            showSection('catalog');
+            
+            const filtered = major === 'All' ? items : items.filter(item => item.major === major);
+            renderItems(filtered);
+            
+            // Update filter badges
+            document.getElementById('filter-badges').innerHTML = `
+                <button onclick="filterByMajor('All')" class="px-4 py-2 ${major === 'All' ? 'bg-cyan-500 text-white' : 'bg-white/5 text-gray-400'} rounded-full font-semibold transition-all">All Items</button>
+                <button onclick="filterByMajor('Engineering')" class="px-4 py-2 ${major === 'Engineering' ? 'bg-cyan-500 text-white' : 'bg-white/5 text-gray-400'} rounded-full font-semibold transition-all">⚙️ Engineering</button>
+                <button onclick="filterByMajor('Chemistry')" class="px-4 py-2 ${major === 'Chemistry' ? 'bg-cyan-500 text-white' : 'bg-white/5 text-gray-400'} rounded-full font-semibold transition-all">⚗️ Chemistry</button>
+                <button onclick="filterByMajor('Physics')" class="px-4 py-2 ${major === 'Physics' ? 'bg-cyan-500 text-white' : 'bg-white/5 text-gray-400'} rounded-full font-semibold transition-all">🔬 Physics</button>
+                <button onclick="filterByMajor('Computer Science')" class="px-4 py-2 ${major === 'Computer Science' ? 'bg-cyan-500 text-white' : 'bg-white/5 text-gray-400'} rounded-full font-semibold transition-all">💻 CS</button>
+                <button onclick="filterByMajor('Biology')" class="px-4 py-2 ${major === 'Biology' ? 'bg-cyan-500 text-white' : 'bg-white/5 text-gray-400'} rounded-full font-semibold transition-all">🧬 Biology</button>
+                <button onclick="filterByMajor('Art & Design')" class="px-4 py-2 ${major === 'Art & Design' ? 'bg-cyan-500 text-white' : 'bg-white/5 text-gray-400'} rounded-full font-semibold transition-all">🎨 Art</button>
+                <button onclick="filterByMajor('Architecture')" class="px-4 py-2 ${major === 'Architecture' ? 'bg-cyan-500 text-white' : 'bg-white/5 text-gray-400'} rounded-full font-semibold transition-all">📐 Architecture</button>
+                <button onclick="filterByMajor('Music')" class="px-4 py-2 ${major === 'Music' ? 'bg-cyan-500 text-white' : 'bg-white/5 text-gray-400'} rounded-full font-semibold transition-all">🎵 Music</button>
+                <button onclick="filterByMajor('Photography')" class="px-4 py-2 ${major === 'Photography' ? 'bg-cyan-500 text-white' : 'bg-white/5 text-gray-400'} rounded-full font-semibold transition-all">📷 Photography</button>
+                <button onclick="filterByMajor('Fashion')" class="px-4 py-2 ${major === 'Fashion' ? 'bg-cyan-500 text-white' : 'bg-white/5 text-gray-400'} rounded-full font-semibold transition-all">👗 Fashion</button>
+                <button onclick="filterByMajor('Culinary Arts')" class="px-4 py-2 ${major === 'Culinary Arts' ? 'bg-cyan-500 text-white' : 'bg-white/5 text-gray-400'} rounded-full font-semibold transition-all">👨‍🍳 Culinary</button>
+            `;
+        }
+
+        // Search Items
+        function searchItems() {
+            const query = document.getElementById('search-input').value.toLowerCase();
+            const filtered = items.filter(item => 
+                item.name.toLowerCase().includes(query) || 
+                item.description.toLowerCase().includes(query) ||
+                item.category.toLowerCase().includes(query)
+            );
+            renderItems(filtered);
+        }
+
+        // Render Items
+        function renderItems(itemList) {
+            const grid = document.getElementById('items-grid');
+            grid.innerHTML = itemList.map(item => `
+                <div class="group bg-white/5 backdrop-blur-xl border border-white/10 rounded-2xl overflow-hidden hover:border-cyan-400/50 transition-all hover:scale-105">
+                    <div class="h-48 bg-gradient-to-br from-blue-500/20 to-cyan-500/20 flex items-center justify-center text-6xl">
+                        ${item.image}
+                    </div>
+                    <div class="p-6">
+                        <div class="flex items-start justify-between mb-2">
+                            <h4 class="font-bold text-lg group-hover:text-cyan-400 transition-colors">${item.name}</h4>
+                            <span class="px-2 py-1 bg-cyan-500/20 text-cyan-400 text-xs rounded-full">${item.stock} left</span>
+                        </div>
+                        <p class="text-sm text-gray-400 mb-4">${item.description}</p>
+                        <div class="flex items-center justify-between">
+                            <span class="text-2xl font-black text-cyan-400">$${item.price.toFixed(2)}</span>
+                            <button onclick="addToCart(${item.id})" class="px-6 py-2 bg-gradient-to-r from-blue-500 to-cyan-400 rounded-full font-bold hover:shadow-lg transition-all">
+                                <i class="fas fa-cart-plus mr-2"></i>Add
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // Cart Functions
+        function addToCart(itemId) {
+            const item = items.find(i => i.id === itemId);
+            const existing = cart.find(c => c.id === itemId);
+            
+            if (existing) {
+                existing.quantity++;
+            } else {
+                cart.push({ ...item, quantity: 1 });
+            }
+            
+            updateCart();
+            
+            // Show feedback
+            const btn = event.target.closest('button');
+            btn.innerHTML = '<i class="fas fa-check mr-2"></i>Added!';
+            setTimeout(() => {
+                btn.innerHTML = '<i class="fas fa-cart-plus mr-2"></i>Add';
+            }, 1000);
+        }
+
+        function removeFromCart(itemId) {
+            cart = cart.filter(item => item.id !== itemId);
+            updateCart();
+        }
+
+        function updateQuantity(itemId, change) {
+            const item = cart.find(c => c.id === itemId);
+            if (item) {
+                item.quantity += change;
+                if (item.quantity <= 0) {
+                    removeFromCart(itemId);
+                } else {
+                    updateCart();
+                }
+            }
+        }
+
+        function updateCart() {
+            const cartItems = document.getElementById('cart-items');
+            const cartCount = document.getElementById('cart-count');
+            const subtotal = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+            
+            cartCount.textContent = cart.reduce((sum, item) => sum + item.quantity, 0);
+            
+            if (cart.length === 0) {
+                cartItems.innerHTML = '<div class="text-center text-gray-400 py-8">Your cart is empty</div>';
+            } else {
+                cartItems.innerHTML = cart.map(item => `
+                    <div class="bg-white/5 rounded-xl p-4">
+                        <div class="flex items-start gap-3">
+                            <div class="w-12 h-12 bg-gradient-to-br from-blue-500/20 to-cyan-500/20 rounded-lg flex items-center justify-center text-2xl flex-shrink-0">
+                                ${item.image}
+                            </div>
+                            <div class="flex-1 min-w-0">
+                                <h5 class="font-bold text-sm mb-1 truncate">${item.name}</h5>
+                                <p class="text-cyan-400 font-bold">$${item.price.toFixed(2)}</p>
+                            </div>
+                            <button onclick="removeFromCart(${item.id})" class="text-gray-400 hover:text-red-400 transition-colors">
+                                <i class="fas fa-trash"></i>
+                            </button>
+                        </div>
+                        <div class="flex items-center gap-2 mt-3">
+                            <button onclick="updateQuantity(${item.id}, -1)" class="w-8 h-8 bg-white/10 rounded-lg hover:bg-white/20 transition-all">
+                                <i class="fas fa-minus text-xs"></i>
+                            </button>
+                            <span class="flex-1 text-center font-bold">${item.quantity}</span>
+                            <button onclick="updateQuantity(${item.id}, 1)" class="w-8 h-8 bg-white/10 rounded-lg hover:bg-white/20 transition-all">
+                                <i class="fas fa-plus text-xs"></i>
+                            </button>
+                        </div>
+                    </div>
+                `).join('');
+            }
+            
+            const deliveryFee = getDeliveryFee();
+            const total = subtotal + deliveryFee;
+            
+            document.getElementById('cart-subtotal').textContent = `$${subtotal.toFixed(2)}`;
+            document.getElementById('cart-delivery-fee').textContent = `$${deliveryFee.toFixed(2)}`;
+            document.getElementById('cart-total').textContent = `$${total.toFixed(2)}`;
+        }
+
+        function getDeliveryFee() {
+            const fees = { '30min': 12, '1hour': 8, '2hour': 5 };
+            return fees[currentUrgency] || 8;
+        }
+
+        function updateDeliveryFee() {
+            updateCart();
+        }
+
+        function toggleCart() {
+            const sidebar = document.getElementById('cart-sidebar');
+            sidebar.classList.toggle('translate-x-full');
+        }
+
+        function checkout() {
+            if (cart.length === 0) {
+                alert('Your cart is empty!');
+                return;
+            }
+            
+            toggleCart();
+            document.getElementById('tracking-modal').classList.remove('hidden');
+            
+            // Simulate order placement
+            setTimeout(() => {
+                alert('Order placed successfully! 🎉');
+                cart = [];
+                updateCart();
+            }, 500);
+        }
+
+        function closeTracking() {
+            document.getElementById('tracking-modal').classList.add('hidden');
+        }
+    </script>
+
+</body>
+</html>
